@@ -1,0 +1,17 @@
+Projekti 3: Unix Shell
+
+Projektin tavoitteena oli tehdä yksinkertainen komentotulkki, jonka nimi on wish. Komentotulkki lukee komennon, käynnistää pyydetyn ohjelman, odottaa sen päättymistä ja lukee sitten seuraavan komennon. Ohjelma käännetään komennolla make, ja sitä voi käyttää kahdella tavalla. Komento ./wish käynnistää interaktiivisen tilan, jossa ohjelma näyttää kehotteen wish> ja käyttäjä kirjoittaa komennot itse. Komento ./wish batch.txt lukee komennot tiedostosta, eikä kehotetta silloin näytetä. Ohjelma päättyy komennolla exit, näppäimillä Ctrl+D tai tiedoston loppuessa.
+
+Kun käyttäjä kirjoittaa esimerkiksi komennon ls -la /tmp, wish lukee rivin getline-funktiolla ja jakaa sen sanoihin. Ensimmäinen sana on ohjelman nimi, ja loput ovat sen argumentteja. Seuraavaksi wish etsii ohjelmaa hakupolun kansioista access-kutsulla. Alussa hakupolussa on vain kansio /bin. Kun ohjelma löytyy, fork luo uuden prosessin eli lapsiprosessin. Lapsiprosessi vaihtuu execv-kutsulla käynnistettäväksi ohjelmaksi, ja wish odottaa sen päättymistä wait-kutsulla. Kutsuja tarvitaan kaksi, koska execv korvaa sen prosessin, joka sitä kutsuu. Ilman fork-kutsua wish itse häviäisi.
+
+Kolme komentoa wish suorittaa itse: exit lopettaa ohjelman, cd vaihtaa kansiota ja path asettaa uuden hakupolun. Ne eivät voi olla erillisiä ohjelmia, koska niiden pitää muuttaa komentotulkkia itseään. Jos cd suoritettaisiin lapsiprosessissa, vain lapsiprosessin kansio vaihtuisi.
+
+Ohjelman tuloste voidaan ohjata tiedostoon merkillä >. Esimerkiksi ls -la /tmp > output kirjoittaa sekä tulosteen että virheilmoitukset tiedostoon output. Lapsiprosessi avaa tiedoston ja vaihtaa sen tulosteen kohteeksi dup2-kutsulla ennen ohjelman käynnistämistä. Merkillä & voidaan käynnistää monta ohjelmaa yhtä aikaa. Silloin wish käynnistää ensin kaikki ohjelmat ja odottaa niitä vasta sen jälkeen. Testissä kolme yhden sekunnin ohjelmaa vei näin yhteensä noin yhden sekunnin.
+
+Virheilmoitukset alkavat tehtävänannon vakioilmoituksella An error has occurred, ja loppuosa kertoo virheen tyypin. Esimerkiksi tuntematon komento antaa ilmoituksen An error has occurred: command not found. Erilaisia ilmoituksia on 13, ja ne tulostetaan virtaan stderr. Useimpien virheiden jälkeen wish jatkaa seuraavaan komentoon. Jos argumentteja on liikaa tai komentotiedostoa ei voi avata, ohjelma päättyy paluuarvoon 1. Jos käynnistetty ohjelma epäonnistuu itse, se tulostaa oman ilmoituksensa eikä wish puutu siihen.
+
+Argumenttien määrää ei ole rajattu, ja välilyöntejä voi olla kuinka paljon tahansa. Tyhjät rivit ohitetaan ilman virhettä. Ohjelmat annetaan pelkällä nimellä, koska tehtävänannon mukaan polkuja, kuten /bin/ls, ei tarvitse tukea. Myöskään lainausmerkkejä, putkia ja muuttujia ei tueta, koska ne eivät kuulu tehtävään.
+
+Ohjelmaa testattiin tavallisilla komennoilla, virhetilanteilla ja suurilla syötteillä. Se toimi oikein 20 000 argumentin komennolla, 300 rinnakkaisella komennolla ja 2 000 rivin komentotiedostolla. Valgrind ei löytänyt muistivuotoja. Kurssikirjan 22 valmista testiä menivät läpi. Niissä virheilmoituksista verrattiin vain alkuosaa, koska alkuperäisissä testeissä on pelkkä vakioilmoitus.
+
+Projekti näyttää, miksi ohjelman käynnistäminen on jaettu kahteen kutsuun. fork- ja execv-kutsujen välissä komentotulkki voi vielä muuttaa lapsiprosessin asetuksia. Siksi tuloste voidaan ohjata tiedostoon ilman, että käynnistettävää ohjelmaa pitää muuttaa.

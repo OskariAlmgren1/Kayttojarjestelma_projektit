@@ -1,0 +1,5 @@
+this line has foo in it
+this line is skipped
+so does this foolish line; do you see where?
+Foo with a capital letter is skipped too
+even this line, which has barfood in it, will be printed.

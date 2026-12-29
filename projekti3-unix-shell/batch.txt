@@ -1,0 +1,10 @@
+echo hello from wish
+ls -l Makefile wish.c
+cd /tmp
+pwd
+ls /etc/hostname /puuttuu > tulos.txt
+cat tulos.txt
+rm tulos.txt
+echo eka & echo toka & echo kolmas
+path /bin /usr/bin
+exit

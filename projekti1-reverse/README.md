@@ -1,0 +1,15 @@
+Projekti 1: reverse
+
+Projektin tavoitteena oli tehdä ohjelma, joka lukee rivit ja tulostaa ne käänteisessä järjestyksessä eli viimeisen rivin ensin. Ohjelma käännetään komennolla make, ja sitä voi käyttää kolmella tavalla. Komento ./reverse lukee rivit näppäimistöltä ja tulostaa ne näytölle. Komento ./reverse input.txt lukee rivit tiedostosta, ja ./reverse input.txt output.txt kirjoittaa tuloksen näytön sijasta toiseen tiedostoon.
+
+Ohjelman toiminta perustuu linkitettyyn listaan, koska rivien määrää ei tiedetä etukäteen. Ohjelma lukee rivit yksi kerrallaan getline funktiolla ja lisää jokaisen uuden rivin listan alkuun. Jos rivit ovat hello, this ja is, lista on lopuksi järjestyksessä is, this, hello. Lista on siis valmiiksi käänteisessä järjestyksessä, ja se täytyy vain tulostaa alusta loppuun. Sen jälkeen ohjelma vapauttaa listan käyttämän muistin.
+
+Tehtävänannon mukaan rivien ja tiedoston pituudesta ei saa olettaa mitään. Rivi voi olla kuinka pitkä tahansa, koska getline kasvattaa puskuria tarvittaessa. Myös tiedosto voi olla kuinka pitkä tahansa, koska lista kasvaa rivi kerrallaan. Vain tietokoneen muisti rajoittaa kokoa. Viimeiseltä riviltä voi lisäksi puuttua rivinvaihto. Siksi ohjelma poistaa rivinvaihdot lukiessaan ja lisää ne tulostaessaan, jotta rivit eivät mene yhteen.
+
+Ohjelma varautuu myös virheisiin. Virheen sattuessa se tulostaa ilmoituksen virtaan stderr ja päättyy paluuarvoon 1. Jos argumentteja on liikaa, ilmoitus on usage: reverse <input> <output>. Jos tiedostoa ei voi avata, ohjelma kertoo tiedoston nimen, esimerkiksi error: cannot open file 'input.txt'. Jos muistin varaaminen epäonnistuu, ilmoitus on malloc failed.
+
+Syöte- ja tulostiedosto eivät saa olla sama tiedosto. Jos ne ovat, ohjelma ilmoittaa Input and output file must differ. Pelkkä nimien vertailu ei riitä tämän huomaamiseen, koska esimerkiksi input.txt ja ./input.txt ovat sama tiedosto. Siksi ohjelma vertaa myös tiedostojen inode-numeroita. Tarkistus tehdään ennen tulostiedoston avaamista, koska avaaminen tyhjentäisi tiedoston. Tehtävänannon virheiden lisäksi ohjelma ilmoittaa error: cannot read input, jos syötteen lukeminen epäonnistuu. Näin se ei tulosta vajaata tulosta ilman varoitusta.
+
+Ohjelmaa testattiin tavallisilla syötteillä, virhetilanteilla ja hyvin suurilla tiedostoilla. Kolmen miljoonan rivin tiedostolla tulos oli sama kuin Linuxin tac-komennolla, ja myös 50 megatavun pituinen rivi tulostui oikein. Lisäksi kokeiltiin tyhjää tiedostoa, tyhjiä rivejä ja linkkejä, jotka osoittavat samaan tiedostoon. Valgrind ei löytänyt muistivuotoja. Kurssikirjan seitsemän valmista testiä menivät läpi, kun niiden virheilmoitukset oli muutettu tämän tehtävänannon mukaisiksi.
+
+Linkitetty lista piti ohjelman yksinkertaisena. Rivejä ei tarvitse kääntää erikseen, ja sama ratkaisu toimii sekä lyhyillä että hyvin pitkillä tiedostoilla.

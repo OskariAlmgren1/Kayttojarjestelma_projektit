@@ -1,0 +1,10 @@
+puuttuva-ohjelma
+exit 1
+cd
+cd /puuttuu
+ls >
+ls > /puuttuu/tulos.txt
+path
+ls
+path /bin
+echo wish toimii edelleen
